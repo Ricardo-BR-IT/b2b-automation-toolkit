@@ -1,0 +1,36 @@
+{
+  "name": "Brazil CNPJ B2B Lead Enrichment (Apify -> CRM / Sheets)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/ricardo_dev~brazil-cnpj-b2b-leads-enricher/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"cnpjs\": [\"00000000000191\", \"33000167000101\"]}"
+      },
+      "name": "Enrich Brazilian CNPJs (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Enrich Brazilian CNPJs (Apify)", "type": "main", "index": 0 }]]
+    }
+  }
+}

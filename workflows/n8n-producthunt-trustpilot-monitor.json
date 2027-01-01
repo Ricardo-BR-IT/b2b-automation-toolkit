@@ -1,0 +1,36 @@
+{
+  "name": "Daily Product Hunt & Trustpilot Brand Monitor (Apify)",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "days", "daysInterval": 1 }] } },
+      "name": "Daily Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/ricardo_dev~trustpilot-ph-sentiment-spy/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"startUrls\": [{\"url\": \"https://www.producthunt.com/feed\"}], \"maxItems\": 40}"
+      },
+      "name": "Extract Brand & Launch Signals (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Daily Trigger": {
+      "main": [[{ "node": "Extract Brand & Launch Signals (Apify)", "type": "main", "index": 0 }]]
+    }
+  }
+}
